@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Booking Confirmation</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 40px;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #ffcc00;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 25px;
+      border-radius: 15px;
+      display: inline-block;
+      text-align: left;
+      width: 350px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .card p {
+      font-size: 16px;
+      margin: 10px 0;
+      line-height: 1.6;
+    }
+
+    .card b {
+      color: #ffcc00;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #ff6600;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      background: #ff3300;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h2>✅ Booking Confirmed!</h2>
+
+  <div class="card">
+    <p>Thanks, <b>{{ username }}</b>! Your booking is confirmed 🎉</p>
+
+    {% if booking %}
+      <p><b>🎬 Movie:</b> {{ booking.movie }}</p>
+      <p><b>🏛 Theater:</b> {{ booking.theater }}</p>
+      <p><b>💺 Seats:</b> {{ booking.seats }}</p>
+      <p><b>⏰ Show Time:</b> {{ booking.show_time }}</p>
+    {% endif %}
+  </div>
+
+  <a href="/home">⬅ Back to Home</a>
+</body>
+</html>

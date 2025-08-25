@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Theater Booking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #8e2de2, #4a00e0);
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    form {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+      text-align: left;
+      width: 350px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    select, input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: darkorange;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background: orangered;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎬 Book Your Show</h2>
+  <form method="POST" action="{{ url_for('theater_booking_show', movie_id=movie['id']) }}">
+
+    <label>Theater:</label>
+    <select name="theater" id="theater" required onchange="updateMovies()">
+      <option value="">-- Select a Theater --</option>
+      <option value="Sathyam Cinemas">Sathyam Cinemas</option>
+      <option value="Escape Cinemas">Escape Cinemas</option>
+      <option value="KG Cinemas">KG Cinemas</option>
+      <option value="INOX">INOX</option>
+      <option value="PVR Cinemas">PVR Cinemas</option>
+      <option value="SPI Cinemas">SPI Cinemas</option>
+      <option value="AVM Rajeswari">AVM Rajeswari</option>
+      <option value="Woodlands">Woodlands</option>
+      <option value="Rohini Silver Screens">Rohini Silver Screens</option>
+    </select>
+
+    <label>Movie:</label>
+    <select name="movie" id="movie" required>
+      <option value="">-- Select a Movie --</option>
+    </select>
+
+    <label>Seat Type:</label>
+    <select name="seat_type" required>
+      <option value="">-- Select Seat Type --</option>
+      <option>Silver - ₹120</option>
+      <option>Gold - ₹180</option>
+      <option>Platinum - ₹250</option>
+      <option>VIP Lounge - ₹400</option>
+    </select>
+
+    <label>Seats:</label>
+    <input type="text" name="seats" placeholder="e.g. A1, A2, B5" required>
+
+    <label>Show Time:</label>
+    <select name="show_time" required>
+      <option value="">-- Select a Show Time --</option>
+      <option>08:30 AM</option>
+      <option>10:00 AM</option>
+      <option>12:00 PM</option>
+      <option>01:30 PM</option>
+      <option>03:00 PM</option>
+      <option>06:00 PM</option>
+      <option>07:45 PM</option>
+      <option>09:30 PM</option>
+      <option>11:00 PM</option>
+    </select>
+
+    <button type="submit">Confirm Booking</button>
+  </form>
+
+  <script>
+    // Theater-wise movie mapping
+    const theaterMovies = {
+      "Sathyam Cinemas": ["Leo", "Vikram", "Jailer"],
+      "Escape Cinemas": ["KGF", "Beast", "Varisu"],
+      "KG Cinemas": ["RRR", "Pushpa", "Master"],
+      "INOX": ["Ponniyin Selvan", "Leo", "Varisu"],
+      "PVR Cinemas": ["Jailer", "KGF", "RRR"],
+      "SPI Cinemas": ["Pushpa", "Master", "Leo"],
+      "AVM Rajeswari": ["Vikram", "Beast", "Ponniyin Selvan"],
+      "Woodlands": ["RRR", "Varisu", "Jailer"],
+      "Rohini Silver Screens": ["KGF", "Master", "Leo"]
+    };
+
+    function updateMovies() {
+      const theater = document.getElementById("theater").value;
+      const movieSelect = document.getElementById("movie");
+
+      movieSelect.innerHTML = '<option value="">-- Select a Movie --</option>';
+
+      if (theater && theaterMovies[theater]) {
+        theaterMovies[theater].forEach(movie => {
+          let option = document.createElement("option");
+          option.value = movie;
+          option.textContent = movie;
+          movieSelect.appendChild(option);
+        });
+      }
+    }
+  </script>
+</body>
+</html>

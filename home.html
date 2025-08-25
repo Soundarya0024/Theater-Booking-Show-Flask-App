@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Home - Theater Booking</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .home-container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      max-width: 1200px;
+      margin: auto;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    a.btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 18px;
+      background: #4facfe;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    a.btn:hover {
+      background: #007acc;
+    }
+
+    /* Sections */
+    h3.section-title {
+      margin-top: 40px;
+      font-size: 22px;
+      color: darkred;
+      border-bottom: 3px solid #4facfe;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    /* Movie Section */
+    .movies {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .movie-card {
+      background: #f9f9f9;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .movie-card:hover {
+      transform: scale(1.05);
+    }
+
+    .movie-card img {
+  width: 100%;
+  height: auto;          /* let image scale naturally */
+  max-height: 400px;     /* optional limit so cards don’t get too tall */
+  object-fit: contain;   /* ensures full poster is shown */
+  border-radius: 10px;
+  background: #000;      /* adds black bars if aspect ratio differs */
+}
+
+    .movie-card h4 {
+      margin: 12px 0 6px;
+      color: #222;
+    }
+
+    .movie-card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .book-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      background: #4facfe;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    .book-btn:hover {
+      background: #007acc;
+    }
+  </style>
+</head>
+<body>
+  <div class="home-container">
+    <h2>Welcome, {{ username }} 🎉</h2>
+
+    <a href="{{ url_for('theater_booking_show', movie_id=1) }}" class="btn">Book a Show</a>
+    <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+
+    <!-- Now Showing -->
+    <h3 class="section-title">🎬 Now Showing</h3>
+    <div class="movies">
+  <div class="movie-card">
+    <a href="{{ url_for('movie_details', movie_id=1) }}">
+      <img src="https://i.pinimg.com/736x/0c/ba/a8/0cbaa8d499eca89a0104b682ce9d7216.jpg" alt="GOAT">
+    </a>
+    <h4>The Greatest of All Time (GOAT)</h4>
+    <p>Vijay in a dual role with action & emotion.</p>
+  </div>
+
+  <div class="movie-card">
+    <a href="{{ url_for('movie_details', movie_id=2) }}">
+      <img src="https://m.media-amazon.com/images/M/MV5BMzBiZDAxY2EtNDc0NS00Y2E0LTk1MGQtODU3MzRmOTVlOTk3XkEyXkFqcGc@._V1_.jpg" alt="Kanguva">
+    </a>
+    <h4>Kanguva</h4>
+    <p>Suriya’s period action drama with fantasy elements.</p>
+  </div>
+
+  <div class="movie-card">
+    <a href="{{ url_for('movie_details', movie_id=3) }}">
+      <img src="https://i.pinimg.com/736x/51/5a/b4/515ab4f72a266dc8ae4220873f9298ec.jpg" alt="Amaran">
+    </a>
+    <h4>Amaran</h4>
+    <p>Sivakarthikeyan in a patriotic action thriller.</p>
+  </div>
+</div>
+
+   <!-- Coming Soon -->
+<h3 class="section-title">🎥 Coming Soon</h3>
+<div class="movies">
+  <div class="movie-card">
+    <a href="{{ url_for('movie_details', movie_id=4) }}">
+      <img src="https://upload.wikimedia.org/wikipedia/en/6/6f/Indian_2_poster.jpg" alt="Indian 2">
+    </a>
+    <h4>Indian 2</h4>
+    <p>Kamal Haasan returns as Senapathy in this sequel.</p>
+  </div>
+
+  <div class="movie-card">
+    <a href="{{ url_for('movie_details', movie_id=5) }}">
+      <img src="https://i.pinimg.com/736x/d6/3c/10/d63c1030a290bc632fd424868f6fbfe0.jpg" alt="Pushpa 2">
+    </a>
+    <h4>Pushpa 2: The Rule</h4>
+    <p>Allu Arjun returns in this much-awaited sequel.</p>
+  </div>
+
+  <div class="movie-card">
+    <a href="{{ url_for('movie_details', movie_id=6) }}">
+      <img src="https://m.media-amazon.com/images/M/MV5BNWY4NDgyN2QtNDRkZS00OGRjLWFhN2UtODc3Mzk2ZjQ0ZjhkXkEyXkFqcGc@._V1_.jpg" alt="Devara">
+    </a>
+    <h4>Devara</h4>
+    <p>NTR’s massive pan-India action entertainer.</p>
+  </div>
+
+</body>
+</html>
