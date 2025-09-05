@@ -20,7 +20,7 @@ A simple web application to book movie tickets, view movies, and see show detail
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/theater_booking_app.git
+   git clone https://github.com/soundarya0024/theater_booking_app.git
    cd theater_booking_app
 2.Create a virtual environment:
 python -m venv venv
